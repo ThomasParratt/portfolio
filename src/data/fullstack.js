@@ -1,5 +1,8 @@
 import lease from "../assets/lease-loop.mp4"
 import leaseThumb from "../assets/lease-loop-thumb.webp"
+import leaseLogo from "../assets/lease-loop-logo.svg"
+import classdeskThumb from "../assets/classdesk-thumb.webp"
+import classdeskLogo from "../assets/classdesk-logo.svg"
 
 const fullstack = [
     {
@@ -8,6 +11,7 @@ const fullstack = [
         featured: true,
         badge: 'Hackathon Winner · Nov 2026',
         video: lease,
+        logo: leaseLogo,
         thumb: { src: leaseThumb, width: 800, height: 340 },
         glance: {
             team: '3 developers, 24 hours',
@@ -22,9 +26,11 @@ const fullstack = [
     },
     {
         id: 'p1',
-        title: 'School Management System (MVP)',
-        description: 'A full-stack school management system for handling users, courses, class sessions, and enrollments, with role-based dashboards for admins, instructors and students and an OpenAPI-enforced API contract.',
-        para1: 'The School Management System is a production-ready, full-stack enterprise web application designed to optimize the administration of courses, class sessions, and student enrollments. Inspired by real-world feedback from students and employees at a local language school, the platform features a secure JWT-based authentication system and strict role-based access control (RBAC) across three distinct user archetypes: Administrators, Instructors, and Students.\n\nThe architecture pairs an Express and Prisma (PostgreSQL) backend with a type-safe React, TypeScript, and Vite frontend. Built with environment parity in mind, the entire ecosystem is containerized with Docker, driven by an OpenAPI specification that is enforced as the API contract rather than just documenting it, and guarded by a Vitest integration suite and GitHub Actions CI. Admin lists for users, courses and sessions are paginated and searchable.',
+        title: 'Classdesk (MVP)',
+        logo: classdeskLogo,
+        thumb: { src: classdeskThumb, width: 800, height: 340 },
+        description: 'Classdesk is a full-stack school management app for handling users, courses, class sessions, and enrollments, with role-based dashboards for admins, instructors and students and an OpenAPI-enforced API contract.',
+        para1: 'Classdesk is a production-ready, full-stack enterprise web application designed to optimize the administration of courses, class sessions, and student enrollments. Inspired by real-world feedback from students and employees at a local language school, the platform features a secure JWT-based authentication system and strict role-based access control (RBAC) across three distinct user archetypes: Administrators, Instructors, and Students.\n\nThe architecture pairs an Express and Prisma (PostgreSQL) backend with a type-safe React, TypeScript, and Vite frontend. Built with environment parity in mind, the entire ecosystem is containerized with Docker, driven by an OpenAPI specification that is enforced as the API contract rather than just documenting it, and guarded by a Vitest integration suite and GitHub Actions CI. Admin lists for users, courses and sessions are paginated and searchable.',
         para2: '• Type-Safe Full-Stack Architecture:\nConnected a tightly typed TypeScript frontend to a structured relational backend API, ensuring compile-time safety.\n\n• Relational Data Modeling:\nArchitected complex database schemas and many-to-many relationships using Prisma ORM, ensuring strict data integrity.\n\n• Granular Role-Based Authorization:\nImplemented robust backend middleware and dynamic frontend routing to securely separate data management workflows.\n\n• OpenAPI as the Single Source of Truth:\nEvery request is validated against openapi.yaml (token, role, path params and body) before it reaches a route, and the frontend\'s TypeScript API types are generated from the same file. CI fails if the two drift apart.\n\n• Scalable Data Access:\nAdded offset pagination and search to the users, courses and sessions endpoints, plus date-range filtering for sessions, behind a tabbed admin dashboard whose open tab is kept in the URL.\n\n• Production-Grade DevOps Workflows:\nUsed Docker Compose to eliminate environment drift, with a hardened production config and container health checks. Git hooks run secret scanning, linting, Conventional Commit checks, type checks and tests before code leaves the machine.',
         tech: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'OpenAPI', 'JWT', 'bcrypt', 'Vitest', 'Docker', 'AWS', 'GitHub Actions'],
         repo: 'https://github.com/ThomasParratt/school-system'

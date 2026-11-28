@@ -35,7 +35,10 @@ export default function ProjectCard({p, detailTo}) {
             {p.badge && (
                 <span className="inline-block mb-2 px-2 py-0.5 border-2 border-white rounded-full text-xs font-bold uppercase tracking-wide text-white">{p.badge}</span>
             )}
-            <h3 className="font-semibold text-xl text-white">{p.title}</h3>
+            <h3 className="flex items-center gap-2 font-semibold text-xl text-white">
+                {p.logo && <img src={p.logo} alt="" aria-hidden="true" className="w-7 h-7 shrink-0 rounded-md bg-white p-0.5" />}
+                {p.title}
+            </h3>
             <p className="text-sm text-white mt-2">{p.description}</p>
             <div className="mt-3 flex flex-wrap gap-2 text-sm text-white">
                 {p.tech.map(t=> <span key={t} className="px-2 py-1 rounded-2xl bg-sky-500">{t}</span>)}

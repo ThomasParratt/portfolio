@@ -79,7 +79,10 @@ export default function ProjectDetails() {
                     {p.badge && (
                         <span className="inline-block mb-3 px-2 py-0.5 border-2 border-sky-900 rounded-full text-xs font-bold uppercase tracking-wide">{p.badge}</span>
                     )}
-                    <h1 className="text-4xl font-bold">{p.title}</h1>
+                    <h1 className="flex items-center gap-3 text-4xl font-bold">
+                        {p.logo && <img src={p.logo} alt="" aria-hidden="true" className="w-10 h-10 shrink-0" />}
+                        {p.title}
+                    </h1>
 
                     <section aria-labelledby="glance-heading" className="mt-6 rounded-xl border-2 border-sky-900 bg-white p-4">
                         <h2 id="glance-heading" className="text-xl font-bold">At a glance</h2>

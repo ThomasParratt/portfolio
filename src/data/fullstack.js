@@ -26,7 +26,7 @@ const fullstack = [
     },
     {
         id: 'p1',
-        title: 'Classdesk (MVP)',
+        title: 'Classdesk',
         featured: true,
         logo: classdeskLogo,
         thumb: { src: classdeskThumb, width: 800, height: 340 },

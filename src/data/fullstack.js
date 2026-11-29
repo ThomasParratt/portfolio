@@ -27,6 +27,7 @@ const fullstack = [
     {
         id: 'p1',
         title: 'Classdesk (MVP)',
+        featured: true,
         logo: classdeskLogo,
         thumb: { src: classdeskThumb, width: 800, height: 340 },
         description: 'Classdesk is a full-stack school management app for handling users, courses, class sessions, and enrollments, with role-based dashboards for admins, instructors and students and an OpenAPI-enforced API contract.',

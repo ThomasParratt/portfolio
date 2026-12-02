@@ -52,15 +52,6 @@ const fullstack = [
         para2: '• Deterministic Game Loop & Physics Engine:\nEngineered a high-frequency client-side rendering loop to manage real-time game states, processing rapid velocity updates, paddle vector adjustments, and precise wall-collision matrices.\n\n• Shared-Device Input Mapping:\nDesigned an asynchronous event listener pipeline to handle concurrent, dual-player input processing on a single keyboard layout, preventing key-jamming conflicts and maintaining deterministic gameplay loops.\n\n• End-to-End Security & Identity:\nEngineered a secure user identity pipeline implementing multi-factor or OAuth2 authentication loops, protected JWT session state handling, and secure database password encryption.\n\n• Complex Relational Schema Design:\nModeled transactional database schemas to seamlessly manage concurrent user records, friend matrices, multi-tiered match histories, and live leaderboard data while preserving relational integrity.\n\n• Agile System Integration:\nCoordinated in an agile team environment to manage cross-cutting features, utilizing continuous integration habits to merge independent UI components and backend route groups into a stable production pipeline.',
         tech: ['TypeScript', 'Node.js / Python', 'PostgreSQL', 'Docker Compose', 'Git', 'CSS / HTML5 Canvas'],
         repo: 'https://github.com/ThomasParratt/ft_transcendence'
-    },
-    {
-        id: 'p3',
-        clickable: false,
-        title: 'Timetable App',
-        description: 'Enables the user to create an A4 printable classroom schedule for Berlitz Helsinki.',
-        tech: ['React', 'JavaScript', 'Node'],
-        repo: 'https://github.com/ThomasParratt/day_schedule',
-        live: 'https://day-schedule.vercel.app/'
     }
 ]
 

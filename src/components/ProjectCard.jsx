@@ -61,9 +61,9 @@ function Thumbnail({ p, fill, className = "" }) {
     )
 }
 
-export default function ProjectCard({p, detailTo}) {
+export default function ProjectCard({p, detailTo, spanClass = ""}) {
     const displayClass = p.liveInternal ? "hidden lg:flex" : "flex";
-    const featuredClass = p.featured ? "md:col-span-2" : "";
+    const featuredClass = p.featured ? "md:col-span-2" : spanClass;
     const sideBySide = p.featured && p.thumb;
     const layoutClass = sideBySide ? "xl:grid xl:grid-cols-2 xl:gap-6" : "";
     const clickableClass = detailTo ? "hover:-translate-y-1 hover:shadow-2xl focus-within:-translate-y-1 focus-within:shadow-2xl" : "";

@@ -3,6 +3,7 @@ import leaseThumb from "../assets/lease-loop-thumb.webp"
 import leaseLogo from "../assets/lease-loop-logo.svg"
 import classdeskThumb from "../assets/classdesk-thumb.webp"
 import classdeskLogo from "../assets/classdesk-logo.svg"
+import classdeskOverview from "../assets/classdesk-overview.webp"
 
 const fullstack = [
     {
@@ -30,6 +31,7 @@ const fullstack = [
         featured: true,
         logo: classdeskLogo,
         thumb: { src: classdeskThumb, width: 800, height: 340 },
+        image: classdeskOverview,
         glance: {
             team: 'Solo project',
             role: 'Design, backend, frontend, database, testing and DevOps',

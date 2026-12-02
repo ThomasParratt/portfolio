@@ -33,7 +33,7 @@ function loneCardClasses(projects) {
 const sections = [
     { title: 'FULL-STACK & WEB APPLICATIONS', collection: 'fullstack', projects: fullstack },
     { title: 'FRONTEND & INTERACTIVE PROJECTS', collection: 'frontend', projects: frontend },
-    { title: 'SYSTEMS PROGRAMMING', collection: 'systems', projects: systems },
+    { title: 'SYSTEMS & LOW-LEVEL PROGRAMMING', collection: 'systems', projects: systems },
 ]
 
 

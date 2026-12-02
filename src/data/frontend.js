@@ -1,4 +1,18 @@
+import hunchThumb from "../assets/hunch-thumb.webp"
+import hunchFull from "../assets/hunch-full.webp"
+
 const frontend = [
+    {
+        id: 'p2',
+        clickable: false,
+        featured: true,
+        title: 'Hunch (React Word Guesser)',
+        description: 'A five-letter word-guessing game built with React and Tailwind CSS. Play the classic six-guess mode or race the clock with unlimited guesses. The layout fits any screen, from phone to desktop.',
+        thumb: { src: hunchThumb, width: 1200, height: 510, full: hunchFull, bg: '#e4eaf2' },
+        tech: ['React', 'JavaScript', 'Tailwind CSS', 'Vite'],
+        repo: 'https://github.com/ThomasParratt/WordGuesser',
+        live: 'https://word-guesser-iota.vercel.app/'
+    },
     {
         id: 'p1',
         clickable: false,
@@ -6,15 +20,6 @@ const frontend = [
         description: 'Check out the code for this site.',
         tech: ['React', 'JavaScript', 'TypeScript', 'Tailwind CSS'],
         repo: 'https://github.com/ThomasParratt/portfolio'
-    },
-    {
-        id: 'p2',
-        clickable: false,
-        title: 'React Word Guesser',
-        description: 'My version of Wordle written in React and Tailwind CSS.',
-        tech: ['React', 'JavaScript', 'Tailwind CSS'],
-        repo: 'https://github.com/ThomasParratt/WordGuesser',
-        live: 'https://word-guesser-iota.vercel.app/'
     },
     {
         id: 'p3',

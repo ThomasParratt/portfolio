@@ -70,7 +70,7 @@ export default function ProjectDetails() {
 
     return (
         <section className="pt-12 pb-12 relative mt-8">
-            <div className="max-w-5xl mx-auto px-6 space-y-6">
+            <div className="max-w-6xl mx-auto px-6 space-y-6">
                 <div className="flex flex-wrap items-center justify-between gap-4">
                     {backLink}
                     <ProjectLinks p={p} />

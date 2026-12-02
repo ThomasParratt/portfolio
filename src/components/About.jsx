@@ -7,7 +7,7 @@ const skills = [
 export default function About() {
     return (
         <section className="pt-12 pb-12 relative mt-8">
-            <div className="max-w-5xl mx-auto px-6 space-y-6">
+            <div className="max-w-6xl mx-auto px-6 space-y-6">
                 <h2 className="text-2xl font-extrabold">ABOUT ME</h2>
                 <article className="relative border-2 border-sky-900 rounded-2xl p-6 shadow-xl transition bg-sky-200">
                     <div className="text-sky-900 font-semibold md:text-xl leading-relaxed space-y-6">

@@ -36,7 +36,7 @@ export default function Home() {
     return (
         <section className="pt-12 pb-12 relative">
             <section className="mt-8">
-                <div className="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-6">
                     <article
                         ref={boxRef}
                         className="relative min-h-[500px] md:min-h-[500px] md:col-span-2 border-2 border-sky-900 rounded-2xl p-6 shadow-xl transition bg-sky-200 flex flex-col cursor-pointer" onClick={handleShowPong}

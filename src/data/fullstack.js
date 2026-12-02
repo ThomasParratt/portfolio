@@ -13,7 +13,7 @@ const fullstack = [
         badge: 'Hackathon Winner · Nov 2026',
         video: lease,
         logo: leaseLogo,
-        thumb: { src: leaseThumb, width: 800, height: 340 },
+        thumb: { src: leaseThumb, width: 800, height: 340, bg: 'linear-gradient(#f5eee1 50%, #eae3d8 50%)' },
         glance: {
             team: '3 developers, 24 hours',
             role: 'Asset status model, row schemas, application decision race, question-flow validation, contract signing and the signed audit chain, plus pull request reviews',

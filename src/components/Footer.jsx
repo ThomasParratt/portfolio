@@ -32,7 +32,7 @@ export default function Footer() {
             <img src={emailIcon} alt="Email" className="w-full h-full" />
           </a>
         </div>
-      <div className="max-w-5xl mx-auto px-6 text-center text-sm text-gray-600">
+      <div className="max-w-6xl mx-auto px-6 text-center text-sm text-gray-600">
         © {new Date().getFullYear()} Thomas Parratt — Built with React + Vite
       </div>
     </footer>

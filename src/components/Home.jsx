@@ -50,7 +50,7 @@ export default function Home() {
                                     Hi, I'm Tom.
                                 </h1>
                                 <p className="mt-4 text-lg md:text-2xl font-bold uppercase tracking-wide text-sky-700">
-                                    Full-Stack Developer · Helsinki
+                                    Full-Stack Developer · Helsinki area
                                 </p>
                             </div>
                             <p className="max-w-xl text-xl md:text-2xl font-medium leading-relaxed text-sky-950">

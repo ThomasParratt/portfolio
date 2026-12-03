@@ -42,9 +42,10 @@ export default function Home() {
                 <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-6">
                     <article
                         ref={boxRef}
-                        className={`relative min-h-[500px] md:col-span-2 rounded-2xl p-6 transition ring-sky-300 grid gap-10 md:grid-cols-[1fr_auto] items-center ${showPong ? "ring-1" : ""}`}
+                        className="relative min-h-[500px] md:col-span-2 rounded-2xl p-6 grid gap-10 md:grid-cols-[1fr_auto] items-center"
                     >
-                        <div className="flex flex-col gap-6">
+                        {/* Hidden (but still taking its space) while Pong is playing, like the photo */}
+                        <div className={`flex flex-col gap-6 ${showPong ? "invisible" : ""}`}>
                             <div>
                                 <h1 className="text-5xl md:text-7xl lg:text-8xl text-sky-900 font-bold">
                                     Hi, I'm Tom.

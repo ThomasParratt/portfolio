@@ -297,11 +297,24 @@ export default function PongGameFace({ width = 800, height = 500, onClose }: Pro
         ctx.fillStyle = 'black';
     }
 
+    // Text that stays readable over the blurred hero behind the game: bold, dark blue,
+    // with a thick white outline.
+    function drawLabel(text: string, centreX: number, baselineY: number, size: number) {
+        ctx.save();
+        ctx.font = `800 ${size}px Inter, system-ui, sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.lineJoin = 'round';
+        ctx.lineWidth = Math.max(4, size / 8);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.95)';
+        ctx.strokeText(text, centreX, baselineY);
+        ctx.fillStyle = '#0c4a6e'; // sky-900
+        ctx.fillText(text, centreX, baselineY);
+        ctx.restore();
+    }
+
     function drawResult() {
         drawBackground();
-        ctx.font = "30px 'font-sans', monospace";
-        const textWidth = ctx.measureText(winner).width;
-        ctx.fillText(winner, (canvasWidth - textWidth) / 2, canvasHeight / 4);
+        drawLabel(winner, canvasWidth / 2, canvasHeight / 4, 40);
     }
 
     function draw() {
@@ -324,11 +337,8 @@ export default function PongGameFace({ width = 800, height = 500, onClose }: Pro
         ctx.restore();
 
         // Scores
-        ctx.font = "50px 'font-sans', monospace";
-        const player1Text = player1Score.toString();
-        ctx.fillText(player1Text, canvasWidth * 0.4 - ctx.measureText(player1Text).width / 2, 70);
-        const player2Text = player2Score.toString();
-        ctx.fillText(player2Text, canvasWidth * 0.6 - ctx.measureText(player2Text).width / 2, 70);
+        drawLabel(player1Score.toString(), canvasWidth * 0.4, 96, 80);
+        drawLabel(player2Score.toString(), canvasWidth * 0.6, 96, 80);
     }
 
     return () => {

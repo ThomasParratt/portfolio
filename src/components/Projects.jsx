@@ -6,7 +6,8 @@ import ProjectCard from './ProjectCard'
 // Featured cards take a whole row; the others go two to a row. Returns, by card id, the
 // classes that widen a card left alone on its row, so no row has a gap. Cards with
 // liveInternal (Pong) are shown only on large screens with a mouse (the kbd variant), so the
-// rows are worked out for md and for kbd apart.
+// rows are worked out for md and for kbd apart. The kbd spans are !important: Tailwind
+// puts md: after custom variants, so md:col-span-2 would otherwise win on a computer.
 function loneCardClasses(projects) {
     const lone = (visible) => {
         const ids = new Set()
@@ -26,7 +27,7 @@ function loneCardClasses(projects) {
     for (const p of projects) {
         if (p.featured) continue
         const md = loneMd.has(p.id), kbd = loneKbd.has(p.id)
-        if (md || kbd) classes[p.id] = `${md ? 'md:col-span-2' : ''} ${kbd ? 'kbd:col-span-2' : 'kbd:col-span-1'}`.trim()
+        if (md || kbd) classes[p.id] = `${md ? 'md:col-span-2' : ''} ${kbd ? 'kbd:!col-span-2' : 'kbd:!col-span-1'}`.trim()
     }
     return classes
 }

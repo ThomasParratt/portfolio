@@ -29,8 +29,8 @@ export default function PongGameFace({ width = 800, height = 500, onClose }: Pro
     };
 
     // Game Constants
-    const PADDLE_WIDTH = 10;
-    const PADDLE_HEIGHT = 100;
+    const PADDLE_WIDTH = 12;
+    const PADDLE_HEIGHT = 120;
     const PADDLE_SPEED = 500;
     const BUFFER = 15;
     const MAX_BALL_SPEED = 1500;
@@ -45,7 +45,7 @@ export default function PongGameFace({ width = 800, height = 500, onClose }: Pro
 
     // The ball is the cut-out head: BALL_H tall, as wide as the image's proportions allow.
     // Collisions use its bounding box.
-    const BALL_H = 90;
+    const BALL_H = 110;
     let ballW = BALL_H * 0.7; // replaced by the image's real proportions once it loads
 
     // Spin (radians per second; positive is clockwise on screen) turns the head as it flies.

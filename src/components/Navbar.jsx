@@ -1,5 +1,17 @@
 import { useState, useEffect } from 'react'
-import { Link } from "react-router-dom"
+import { Link, NavLink } from "react-router-dom"
+
+const pages = [
+    { to: "/", label: "Home" },
+    { to: "/about", label: "About" },
+    { to: "/projects", label: "Projects" },
+]
+
+// The current page is underlined; `end` stops Home matching every page.
+const desktopLinkClass = ({ isActive }) =>
+    `text-base font-semibold underline-offset-8 decoration-2 hover:underline ${isActive ? "text-sky-950 underline" : "text-sky-700"}`
+const mobileLinkClass = ({ isActive }) =>
+    isActive ? "text-sky-950 underline underline-offset-8 decoration-2" : "text-sky-700"
 
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false)
@@ -16,15 +28,15 @@ export default function Navbar() {
     return (
         <header className={`fixed w-full z-30 transition-all ${scrolled ? 'bg-white/80 backdrop-blur shadow-sm' : 'bg-transparent'}`}>
             <nav className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
-                <div className="text-xl font-semibold">
+                <div className="text-xl font-bold text-sky-900">
                     <Link to="/">Thomas Parratt</Link>
                 </div>
 
                 {/* Desktop menu */}
                 <ul className="hidden md:flex gap-6 items-center text-sm">
-                    <li><Link to="/" className="hover:underline text-sky-800 text-xl font-semibold">Home</Link></li>
-                    <li><Link to="/about" className="hover:underline text-sky-800 text-xl font-semibold">About</Link></li>
-                    <li><Link to="/projects" className="hover:underline text-sky-800 text-xl font-semibold">Projects</Link></li>
+                    {pages.map(({ to, label }) => (
+                        <li key={to}><NavLink to={to} end className={desktopLinkClass}>{label}</NavLink></li>
+                    ))}
                     {/*<li><Link to="/jacob" className="hover:underline text-orange-600 text-lg font-semibold">Jacob's stuff</Link></li>*/}
                 </ul>
 
@@ -49,9 +61,9 @@ export default function Navbar() {
             {menuOpen && (
                 <div className="md:hidden bg-white/95 backdrop-blur shadow-md">
                     <ul className="flex flex-col gap-4 p-6 text-lg font-semibold text-sky-900">
-                        <li><Link to="/" onClick={() => setMenuOpen(false)}>Home</Link></li>
-                        <li><Link to="/about" onClick={() => setMenuOpen(false)}>About</Link></li>
-                        <li><Link to="/projects" onClick={() => setMenuOpen(false)}>Projects</Link></li>
+                        {pages.map(({ to, label }) => (
+                            <li key={to}><NavLink to={to} end className={mobileLinkClass} onClick={() => setMenuOpen(false)}>{label}</NavLink></li>
+                        ))}
                         {/*<li><Link to="/jacob" onClick={() => setMenuOpen(false)}>Jacob's stuff</Link></li>*/}
                     </ul>
                 </div>

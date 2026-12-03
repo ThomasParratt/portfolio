@@ -4,15 +4,15 @@ import emailIcon from "../assets/email.svg"
 
 export default function Footer() {
   return (
-    <footer className="py-6">
-      <p className="mb-6 flex justify-center text-xl text-black font-medium">Let's connect!</p>
-        <div className="mb-4 flex justify-center gap-6">
+    <footer className="mt-8 border-t border-sky-200 py-8">
+      <p className="mb-4 flex justify-center text-lg text-sky-900 font-semibold">Let's connect!</p>
+        <div className="mb-4 flex justify-center gap-5">
           <a
             href="https://www.linkedin.com/in/thomas-parratt-hive/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="w-12 h-12"
+            className="w-8 h-8 transition hover:-translate-y-0.5"
             >
             <img src={linkedinIcon} alt="LinkedIn" className="w-full h-full" />
           </a>
@@ -21,18 +21,18 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="w-12 h-12"
+            className="w-8 h-8 transition hover:-translate-y-0.5"
             >
             <img src={githubIcon} alt="GitHub" className="w-full h-full" />
           </a>
           <a 
             href="mailto:thomasparratt@googlemail.com" 
-            className="w-12 h-12"
+            className="w-8 h-8 transition hover:-translate-y-0.5"
             >
             <img src={emailIcon} alt="Email" className="w-full h-full" />
           </a>
         </div>
-      <div className="max-w-6xl mx-auto px-6 text-center text-sm text-gray-600">
+      <div className="max-w-6xl mx-auto px-6 text-center text-sm text-slate-600">
         © {new Date().getFullYear()} Thomas Parratt — Built with React + Vite
       </div>
     </footer>

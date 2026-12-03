@@ -59,7 +59,7 @@ export default function ProjectDetails() {
             <section className="pt-12 pb-12 relative mt-8">
                 <div className="max-w-4xl mx-auto px-6 space-y-4">
                     {backLink}
-                    <h2 className="text-2xl font-extrabold">Project not found</h2>
+                    <h2 className="text-2xl font-extrabold text-sky-900">Project not found</h2>
                 </div>
             </section>
         )

@@ -45,7 +45,7 @@ export default function Projects() {
                     const wide = loneCardClasses(projects)
                     return (
                         <div key={collection}>
-                            <h2 className="mt-8 text-2xl font-extrabold">{title}</h2>
+                            <h2 className="mt-8 text-2xl font-extrabold text-sky-900">{title}</h2>
                             <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {projects.map((p) =>
                                     <ProjectCard

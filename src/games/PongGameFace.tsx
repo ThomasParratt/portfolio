@@ -341,7 +341,7 @@ export default function PongGameFace({ width = 800, height = 500, onClose }: Pro
   }, []);
 
   return (
-    <div className="w-full h-full rounded-2xl border border-sky-200 bg-white shadow-sm">
+    <div className="w-full h-full backdrop-blur-sm bg-white/10 rounded-2xl">
         <canvas
             ref={canvasRef}
             width={width}

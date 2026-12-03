@@ -80,10 +80,10 @@ export default function Home() {
                             <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl bg-sky-200" />
                             <img
                                 src={portrait}
-                                width={400}
-                                height={400}
+                                width={640}
+                                height={1020}
                                 alt="Tom Parratt"
-                                className="relative w-full aspect-square object-cover rounded-3xl shadow-xl"
+                                className="relative w-full aspect-[4/5] object-cover object-[50%_30%] rounded-3xl shadow-xl"
                             />
                         </div>
                     </article>

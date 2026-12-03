@@ -1,7 +1,7 @@
 import { useRef } from "react"
 import { Link } from "react-router-dom"
 import githubIcon from "../assets/GitHub_logo.svg"
-import { buttonClass } from "./linkButton"
+import { buttonClass, chipClass } from "./linkButton"
 
 
 
@@ -23,7 +23,7 @@ function Thumbnail({ p, fill, className = "" }) {
                 onClick={open}
                 aria-label={`Enlarge ${p.title} screenshot`}
                 style={{ background: thumb.bg ?? "#fff" }}
-                className={`block w-full overflow-hidden rounded-xl border-2 border-white cursor-zoom-in focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300 ${fill ? "xl:absolute xl:inset-0" : ""}`}
+                className={`block w-full overflow-hidden rounded-xl border border-sky-100 cursor-zoom-in focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300 ${fill ? "xl:absolute xl:inset-0" : ""}`}
             >
                 <img
                     src={thumb.src}
@@ -66,26 +66,26 @@ export default function ProjectCard({p, detailTo, spanClass = ""}) {
     const featuredClass = p.featured ? "md:col-span-2" : spanClass;
     const sideBySide = p.featured && p.thumb;
     const layoutClass = sideBySide ? "xl:grid xl:grid-cols-2 xl:gap-6" : "";
-    const clickableClass = detailTo ? "hover:-translate-y-1 hover:shadow-2xl focus-within:-translate-y-1 focus-within:shadow-2xl" : "";
+    const clickableClass = detailTo ? "hover:-translate-y-1 hover:shadow-lg hover:border-sky-300 focus-within:-translate-y-1 focus-within:shadow-lg focus-within:border-sky-300" : "";
 
     const body = (
         <>
             {p.badge && (
-                <span className="inline-block mb-2 px-2 py-0.5 border-2 border-white rounded-full text-xs font-bold uppercase tracking-wide text-white">{p.badge}</span>
+                <span className="inline-block mb-2 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wide">{p.badge}</span>
             )}
-            <h3 className="flex items-center gap-2 font-semibold text-xl text-white">
-                {p.logo && <img src={p.logo} alt="" aria-hidden="true" className="w-7 h-7 shrink-0 rounded-md bg-white p-0.5" />}
+            <h3 className="flex items-center gap-2 font-semibold text-xl text-sky-950">
+                {p.logo && <img src={p.logo} alt="" aria-hidden="true" className="w-7 h-7 shrink-0" />}
                 {p.title}
             </h3>
-            <p className="text-sm text-white mt-2">{p.description}</p>
-            <div className="mt-3 flex flex-wrap gap-2 text-sm text-white">
-                {p.tech.map(t=> <span key={t} className="px-2 py-1 rounded-2xl bg-sky-500">{t}</span>)}
+            <p className="text-sm text-slate-700 mt-2">{p.description}</p>
+            <div className="mt-3 flex flex-wrap gap-2 text-sm">
+                {p.tech.map(t=> <span key={t} className={chipClass}>{t}</span>)}
             </div>
         </>
     )
 
     return (
-        <article className={`h-full flex-col gap-4 border-4 border-white rounded-2xl p-4 shadow-xl transition bg-sky-700 ${displayClass} ${featuredClass} ${layoutClass} ${clickableClass}`}>
+        <article className={`h-full flex-col gap-4 border border-sky-200 rounded-2xl p-4 shadow-sm transition bg-white ${displayClass} ${featuredClass} ${layoutClass} ${clickableClass}`}>
             {/* Image on top on mobile; on the right of featured cards from xl up, as tall as the text, so the title is read first */}
             {p.thumb && <Thumbnail p={p} fill={sideBySide} className={sideBySide ? "xl:order-last" : ""} />}
             <div className="flex flex-col flex-1 h-full">

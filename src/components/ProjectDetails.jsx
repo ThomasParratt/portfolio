@@ -3,7 +3,7 @@ import fullstack from "../data/fullstack"
 import frontend from "../data/frontend"
 import systems from '../data/systems'
 import githubIcon from "../assets/GitHub_logo.svg"
-import { buttonClass } from "./linkButton"
+import { buttonClass, chipClass } from "./linkButton"
 
 // para2 is a list of "• Heading:\nBody" blocks separated by blank lines.
 function parseChoices(text = "") {
@@ -59,7 +59,7 @@ export default function ProjectDetails() {
             <section className="pt-12 pb-12 relative mt-8">
                 <div className="max-w-4xl mx-auto px-6 space-y-4">
                     {backLink}
-                    <h2 className="text-2xl font-extrabold">Project not found</h2>
+                    <h2 className="text-2xl font-extrabold text-sky-900">Project not found</h2>
                 </div>
             </section>
         )
@@ -75,16 +75,16 @@ export default function ProjectDetails() {
                     {backLink}
                     <ProjectLinks p={p} />
                 </div>
-                <article className="border-2 border-sky-900 rounded-2xl p-4 md:p-6 shadow-xl bg-sky-200 text-sky-900">
+                <article className="text-sky-950">
                     {p.badge && (
-                        <span className="inline-block mb-3 px-2 py-0.5 border-2 border-sky-900 rounded-full text-xs font-bold uppercase tracking-wide">{p.badge}</span>
+                        <span className="inline-block mb-3 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wide">{p.badge}</span>
                     )}
                     <h1 className="flex items-center gap-3 text-4xl font-bold">
                         {p.logo && <img src={p.logo} alt="" aria-hidden="true" className="w-10 h-10 shrink-0" />}
                         {p.title}
                     </h1>
 
-                    <section aria-labelledby="glance-heading" className="mt-6 rounded-xl border-2 border-sky-900 bg-white p-4">
+                    <section aria-labelledby="glance-heading" className="mt-6 rounded-2xl border border-sky-200 bg-white p-4 md:p-6 shadow-sm">
                         <h2 id="glance-heading" className="text-xl font-bold">At a glance</h2>
                         <dl className="mt-3 grid gap-4 md:grid-cols-2">
                             {glance.team && <GlanceRow label="Team">{glance.team}</GlanceRow>}
@@ -93,8 +93,8 @@ export default function ProjectDetails() {
                             {p.tech?.length > 0 && (
                                 <div className="md:col-span-2">
                                     <dt className="text-xs font-bold uppercase tracking-wide text-sky-700">Stack</dt>
-                                    <dd className="mt-2 flex flex-wrap gap-2 text-sm text-white">
-                                        {p.tech.map(t => <span key={t} className="px-2 py-1 rounded-2xl bg-sky-500">{t}</span>)}
+                                    <dd className="mt-2 flex flex-wrap gap-2 text-sm">
+                                        {p.tech.map(t => <span key={t} className={chipClass}>{t}</span>)}
                                     </dd>
                                 </div>
                             )}
@@ -105,14 +105,14 @@ export default function ProjectDetails() {
                     {p.image && <img className="mt-6 w-full rounded-xl" src={p.image} alt={`${p.title} screenshot`} />}
 
                     <h2 className="mt-8 text-3xl font-bold">Overview</h2>
-                    <p className="mt-4 font-medium md:text-xl leading-relaxed whitespace-pre-line">{p.para1}</p>
+                    <p className="mt-4 max-w-3xl md:text-xl leading-relaxed whitespace-pre-line">{p.para1}</p>
 
                     {choices.length > 0 && (
                         <>
                             <h2 className="mt-8 text-3xl font-bold">Engineering choices and key outcomes</h2>
                             <div className="mt-4 grid gap-4 md:grid-cols-2">
                                 {choices.map(c => (
-                                    <div key={c.heading} className="rounded-xl border-2 border-sky-900 bg-white p-4">
+                                    <div key={c.heading} className="rounded-2xl border border-sky-200 bg-white p-4 md:p-6 shadow-sm">
                                         <h3 className="text-lg font-bold">{c.heading}</h3>
                                         {c.body && <p className="mt-2 font-medium leading-relaxed whitespace-pre-line">{c.body}</p>}
                                     </div>

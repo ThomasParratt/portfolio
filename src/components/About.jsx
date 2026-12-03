@@ -4,13 +4,14 @@ const skills = [
     { label: 'Tools', items: ['Git', 'Docker', 'GitHub Actions', 'PostgreSQL', 'Vitest', 'Vite', 'AWS', 'Valgrind'] },
 ]
 
+import { chipClass } from "./linkButton"
+
 export default function About() {
     return (
         <section className="pt-12 pb-12 relative mt-8">
             <div className="max-w-6xl mx-auto px-6 space-y-6">
-                <h2 className="text-2xl font-extrabold">ABOUT ME</h2>
-                <article className="relative border-2 border-sky-900 rounded-2xl p-6 shadow-xl transition bg-sky-200">
-                    <div className="text-sky-900 font-semibold md:text-xl leading-relaxed space-y-6">
+                <h2 className="text-2xl font-extrabold text-sky-900">ABOUT ME</h2>
+                <div className="max-w-3xl text-sky-950 font-medium md:text-xl leading-relaxed space-y-6">
                         <p>
                             I'm a Software Engineer working across full-stack web development and low-level systems.
                             I completed the peer-learning core curriculum at{" "}
@@ -35,21 +36,23 @@ export default function About() {
                             I build type-safe, containerized web applications, and I'm looking for a Junior Developer or
                             Full-Stack Engineer role.
                         </p>
-                    </div>
+                </div>
 
-                    <div className="mt-8 grid gap-4 sm:grid-cols-3">
-                        {skills.map(group => (
-                            <div key={group.label} className="rounded-xl border-2 border-sky-900 bg-sky-100 p-4">
-                                <h3 className="text-sm font-extrabold tracking-wide text-sky-900 uppercase mb-3">{group.label}</h3>
-                                <ul className="flex flex-wrap gap-2 text-sm text-sky-950">
+                <h2 className="pt-6 text-2xl font-extrabold text-sky-900">SKILLS</h2>
+                <dl className="max-w-3xl divide-y divide-sky-200 border-y border-sky-200">
+                    {skills.map(group => (
+                        <div key={group.label} className="py-4 sm:grid sm:grid-cols-[9rem_1fr] sm:gap-4">
+                            <dt className="text-sm font-extrabold tracking-wide text-sky-900 uppercase mb-2 sm:mb-0 sm:pt-1">{group.label}</dt>
+                            <dd>
+                                <ul className="flex flex-wrap gap-2 text-sm">
                                     {group.items.map(item => (
-                                        <li key={item} className="px-2 py-1 rounded-2xl text-white bg-sky-500">{item}</li>
+                                        <li key={item} className={chipClass}>{item}</li>
                                     ))}
                                 </ul>
-                            </div>
-                        ))}
-                    </div>
-                </article>
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
             </div>
         </section>
     )

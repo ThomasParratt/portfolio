@@ -48,6 +48,19 @@ export default function PongGameFace({ width = 800, height = 500, onClose }: Pro
     const BALL_H = 90;
     let ballW = BALL_H * 0.7; // replaced by the image's real proportions once it loads
 
+    // Spin (radians per second; positive is clockwise on screen) turns the head as it flies.
+    // A moving paddle brushes the ball and sets its spin; a wall bounce pulls the spin towards
+    // rolling along that wall; and spin fades slowly in the air. It changes only how the ball
+    // looks, not where it goes.
+    const SPIN_FROM_PADDLE = 0.02;  // spin per px/s of paddle speed at contact
+    const SPIN_KEPT_ON_HIT = 0.3;   // share of the old spin that survives a paddle hit
+    const WALL_GRIP = 0.25;         // how far a wall bounce moves spin towards rolling
+    const SPIN_DECAY = 0.4;         // per second
+    const MAX_SPIN = 4 * Math.PI;   // two turns a second
+    let spin = 0;
+    let angle = 0;
+    let paddle1Vel = 0, paddle2Vel = 0; // px/s, measured each frame
+
     const canvasWidth = canvas.width;
     const canvasHeight = canvas.height;
     let lastTime = performance.now();
@@ -123,6 +136,15 @@ export default function PongGameFace({ width = 800, height = 500, onClose }: Pro
     }
 
     function updatePlayerPositions(deltaTime: number) {
+        const before1 = player1Y, before2 = player2Y;
+        movePaddles(deltaTime);
+        if (deltaTime > 0) {
+            paddle1Vel = (player1Y - before1) / deltaTime;
+            paddle2Vel = (player2Y - before2) / deltaTime;
+        }
+    }
+
+    function movePaddles(deltaTime: number) {
         // Player 1 movement
         if (keysPressed[PONG_UP_1])
             player1Y -= PADDLE_SPEED * deltaTime;
@@ -177,9 +199,23 @@ export default function PongGameFace({ width = 800, height = 500, onClose }: Pro
     function ballMove(deltaTime: number) {
         ballX += ballSpeedX * deltaTime;
         ballY += ballSpeedY * deltaTime;
+        spin *= Math.exp(-SPIN_DECAY * deltaTime);
+        angle = (angle + spin * deltaTime) % (2 * Math.PI);
     }
 
-    function bounceOffPaddle(paddleY: number, direction: 1 | -1) {
+    const clampSpin = (v: number) => Math.max(-MAX_SPIN, Math.min(MAX_SPIN, v));
+
+    // Rolling along the top wall to the right turns the ball anticlockwise; along the bottom, clockwise.
+    function wallSpin(wall: 'top' | 'bottom') {
+        const rolling = (wall === 'top' ? -1 : 1) * ballSpeedX / (BALL_H / 2);
+        spin = clampSpin(spin + (rolling - spin) * WALL_GRIP);
+    }
+
+    function bounceOffPaddle(paddleY: number, paddleVel: number, direction: 1 | -1) {
+        // The paddle drags the side of the ball it touches: the left paddle moving down turns the
+        // ball anticlockwise, the right paddle moving down turns it clockwise.
+        spin = clampSpin(spin * SPIN_KEPT_ON_HIT - direction * paddleVel * SPIN_FROM_PADDLE);
+
         const hitPos = (ballY + BALL_H / 2) - (paddleY + PADDLE_HEIGHT / 2); // difference between the centres of the ball and the paddle
         const normalized = hitPos / (PADDLE_HEIGHT / 2); // -1 (top) to 1 (bottom)
 
@@ -196,19 +232,21 @@ export default function PongGameFace({ width = 800, height = 500, onClose }: Pro
         if (ballY <= 0) {
             ballY = 0; // Push ball back inside. Fixes wall "hugging"
             ballSpeedY = Math.abs(ballSpeedY);
+            wallSpin('top');
         }
         else if (ballY + BALL_H >= canvasHeight) {
             ballY = canvasHeight - BALL_H;
             ballSpeedY = -Math.abs(ballSpeedY);
+            wallSpin('bottom');
         }
 
         // Player 1 paddle collision (left): bounce to the right
         if (ballSpeedX < 0 && ballX <= PADDLE_WIDTH + BUFFER && ballY + BALL_H >= player1Y && ballY <= player1Y + PADDLE_HEIGHT)
-            bounceOffPaddle(player1Y, 1);
+            bounceOffPaddle(player1Y, paddle1Vel, 1);
 
         // Player 2 paddle collision (right): bounce to the left
         if (ballSpeedX > 0 && ballX + ballW >= canvasWidth - PADDLE_WIDTH - BUFFER && ballY + BALL_H >= player2Y && ballY <= player2Y + PADDLE_HEIGHT)
-            bounceOffPaddle(player2Y, -1);
+            bounceOffPaddle(player2Y, paddle2Vel, -1);
     }
 
     function ballReset() {
@@ -217,6 +255,8 @@ export default function PongGameFace({ width = 800, height = 500, onClose }: Pro
         ballY = (canvasHeight - BALL_H) / 2;
         ballSpeedX = 0;
         ballSpeedY = 0;
+        spin = 0;
+        angle = 0;
 
         later(() => {
             ballSpeedX = twoPlayerMode
@@ -275,8 +315,13 @@ export default function PongGameFace({ width = 800, height = 500, onClose }: Pro
         for (let i = 0; i < canvasHeight; i += canvasHeight / 20)
             ctx.fillRect(canvasWidth / 2, i, 3, canvasHeight / 40);
 
-        // Ball: the head image, whose transparent background gives it the head's shape
-        ctx.drawImage(ballImg, ballX, ballY, ballW, BALL_H);
+        // Ball: the head image, whose transparent background gives it the head's shape,
+        // turned about its centre by the spin so far
+        ctx.save();
+        ctx.translate(ballX + ballW / 2, ballY + BALL_H / 2);
+        ctx.rotate(angle);
+        ctx.drawImage(ballImg, -ballW / 2, -BALL_H / 2, ballW, BALL_H);
+        ctx.restore();
 
         // Scores
         ctx.font = "50px 'font-sans', monospace";

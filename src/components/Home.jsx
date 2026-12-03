@@ -83,7 +83,7 @@ export default function Home() {
                                 width={640}
                                 height={1020}
                                 alt="Tom Parratt"
-                                className="relative w-full aspect-[4/5] object-cover object-[50%_30%] rounded-3xl shadow-xl"
+                                className="relative w-full aspect-[3/4] object-cover object-[50%_35%] rounded-3xl shadow-xl"
                             />
                         </div>
                     </article>

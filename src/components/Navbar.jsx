@@ -2,12 +2,13 @@ import { useState, useEffect } from 'react'
 import { Link, NavLink } from "react-router-dom"
 
 const pages = [
-    { to: "/", label: "Home" },
+    { to: "/", label: "Home", end: true },
     { to: "/about", label: "About" },
     { to: "/projects", label: "Projects" },
 ]
 
-// The current page is underlined; `end` stops Home matching every page.
+// The current page is underlined. Home needs `end` so it doesn't match every page;
+// Projects stays underlined on a project's detail page.
 const desktopLinkClass = ({ isActive }) =>
     `text-base font-semibold underline-offset-8 decoration-2 hover:underline ${isActive ? "text-sky-950 underline" : "text-sky-700"}`
 const mobileLinkClass = ({ isActive }) =>
@@ -34,8 +35,8 @@ export default function Navbar() {
 
                 {/* Desktop menu */}
                 <ul className="hidden md:flex gap-6 items-center text-sm">
-                    {pages.map(({ to, label }) => (
-                        <li key={to}><NavLink to={to} end className={desktopLinkClass}>{label}</NavLink></li>
+                    {pages.map(({ to, label, end }) => (
+                        <li key={to}><NavLink to={to} end={end} className={desktopLinkClass}>{label}</NavLink></li>
                     ))}
                     {/*<li><Link to="/jacob" className="hover:underline text-orange-600 text-lg font-semibold">Jacob's stuff</Link></li>*/}
                 </ul>
@@ -61,8 +62,8 @@ export default function Navbar() {
             {menuOpen && (
                 <div className="md:hidden bg-white/95 backdrop-blur shadow-md">
                     <ul className="flex flex-col gap-4 p-6 text-lg font-semibold text-sky-900">
-                        {pages.map(({ to, label }) => (
-                            <li key={to}><NavLink to={to} end className={mobileLinkClass} onClick={() => setMenuOpen(false)}>{label}</NavLink></li>
+                        {pages.map(({ to, label, end }) => (
+                            <li key={to}><NavLink to={to} end={end} className={mobileLinkClass} onClick={() => setMenuOpen(false)}>{label}</NavLink></li>
                         ))}
                         {/*<li><Link to="/jacob" onClick={() => setMenuOpen(false)}>Jacob's stuff</Link></li>*/}
                     </ul>

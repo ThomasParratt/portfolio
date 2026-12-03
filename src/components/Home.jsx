@@ -39,7 +39,7 @@ export default function Home() {
                 <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-6">
                     <article
                         ref={boxRef}
-                        className="relative min-h-[500px] md:min-h-[500px] md:col-span-2 border-2 border-sky-900 rounded-2xl p-6 shadow-xl transition bg-sky-200 flex flex-col cursor-pointer" onClick={handleShowPong}
+                        className={`relative min-h-[500px] md:col-span-2 rounded-2xl p-6 transition flex flex-col cursor-pointer ring-sky-300 ${showPong ? "ring-1" : ""}`} onClick={handleShowPong}
                     >
                         {/* Top content */}
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

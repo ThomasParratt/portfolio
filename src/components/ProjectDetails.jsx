@@ -23,7 +23,8 @@ function parseChoices(text = "") {
 function ProjectLinks({ p }) {
     return (
         <div className="flex flex-wrap gap-2">
-            {p.liveInternal && <Link to={p.liveInternal} className={buttonClass}>Live</Link>}
+            {/* Pong needs a keyboard: see the kbd variant in tailwind.config.cjs */}
+            {p.liveInternal && <Link to={p.liveInternal} className={`${buttonClass} hidden kbd:inline-flex`}>Live</Link>}
             {p.live && <a href={p.live} target="_blank" rel="noopener noreferrer" className={buttonClass}>Live</a>}
             {p.repo && (
                 <a href={p.repo} target="_blank" rel="noopener noreferrer" className={buttonClass}>
@@ -79,8 +80,8 @@ export default function ProjectDetails() {
                     {p.badge && (
                         <span className="inline-block mb-3 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wide">{p.badge}</span>
                     )}
-                    <h1 className="flex items-center gap-3 text-4xl font-bold">
-                        {p.logo && <img src={p.logo} alt="" aria-hidden="true" className="w-10 h-10 shrink-0" />}
+                    <h1 className="flex items-center gap-3 text-3xl md:text-4xl font-bold">
+                        {p.logo && <img src={p.logo} alt="" aria-hidden="true" className="w-8 h-8 md:w-10 md:h-10 shrink-0" />}
                         {p.title}
                     </h1>
 
@@ -101,15 +102,15 @@ export default function ProjectDetails() {
                         </dl>
                     </section>
 
-                    {p.video && <video className="mt-6 w-full rounded-xl" src={p.video} controls autoPlay muted loop playsInline></video>}
-                    {p.image && <img className="mt-6 w-full rounded-xl" src={p.image} alt={`${p.title} screenshot`} />}
+                    {p.video && <video className="mt-6 w-full max-h-[80vh] rounded-xl bg-black" src={p.video} controls autoPlay muted loop playsInline></video>}
+                    {p.image && <img className="mt-6 block mx-auto w-auto max-w-full max-h-[80vh] rounded-xl" src={p.image} alt={`${p.title} screenshot`} />}
 
-                    <h2 className="mt-8 text-3xl font-bold">Overview</h2>
+                    <h2 className="mt-8 text-2xl md:text-3xl font-bold">Overview</h2>
                     <p className="mt-4 max-w-3xl md:text-xl leading-relaxed whitespace-pre-line">{p.para1}</p>
 
                     {choices.length > 0 && (
                         <>
-                            <h2 className="mt-8 text-3xl font-bold">Engineering choices and key outcomes</h2>
+                            <h2 className="mt-8 text-2xl md:text-3xl font-bold">Engineering choices and key outcomes</h2>
                             <div className="mt-4 grid gap-4 md:grid-cols-2">
                                 {choices.map(c => (
                                     <div key={c.heading} className="rounded-2xl border border-sky-200 bg-white p-4 md:p-6 shadow-sm">

@@ -5,7 +5,8 @@ import ProjectCard from './ProjectCard'
 
 // Featured cards take a whole row; the others go two to a row. Returns, by card id, the
 // classes that widen a card left alone on its row, so no row has a gap. Cards with
-// liveInternal are hidden below lg, so the rows are worked out for md and for lg apart.
+// liveInternal (Pong) are shown only on large screens with a mouse (the kbd variant), so the
+// rows are worked out for md and for kbd apart.
 function loneCardClasses(projects) {
     const lone = (visible) => {
         const ids = new Set()
@@ -20,12 +21,12 @@ function loneCardClasses(projects) {
         return ids
     }
     const loneMd = lone(projects.filter(p => !p.liveInternal))
-    const loneLg = lone(projects)
+    const loneKbd = lone(projects)
     const classes = {}
     for (const p of projects) {
         if (p.featured) continue
-        const md = loneMd.has(p.id), lg = loneLg.has(p.id)
-        if (md || lg) classes[p.id] = `${md ? 'md:col-span-2' : ''} ${lg ? 'lg:col-span-2' : 'lg:col-span-1'}`.trim()
+        const md = loneMd.has(p.id), kbd = loneKbd.has(p.id)
+        if (md || kbd) classes[p.id] = `${md ? 'md:col-span-2' : ''} ${kbd ? 'kbd:col-span-2' : 'kbd:col-span-1'}`.trim()
     }
     return classes
 }
@@ -45,7 +46,7 @@ export default function Projects() {
                     const wide = loneCardClasses(projects)
                     return (
                         <div key={collection}>
-                            <h2 className="mt-8 text-2xl font-extrabold text-sky-900">{title}</h2>
+                            <h2 className="mt-8 text-xl md:text-2xl font-extrabold text-sky-900">{title}</h2>
                             <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
                                 {projects.map((p) =>
                                     <ProjectCard

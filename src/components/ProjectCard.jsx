@@ -6,7 +6,7 @@ import { buttonClass, chipClass } from "./linkButton"
 
 
 // A thumbnail that opens its full, uncropped image in a lightbox. Beside the text of a
-// featured card (xl up) its box fills the card's height and the whole image is fitted
+// featured card (md up) its box fills the card's height and the whole image is fitted
 // inside it, on thumb.bg (the image's edge colour) so the bands above and below blend in.
 function Thumbnail({ p, fill, className = "" }) {
     const { thumb } = p
@@ -23,7 +23,7 @@ function Thumbnail({ p, fill, className = "" }) {
                 onClick={open}
                 aria-label={`Enlarge ${p.title} screenshot`}
                 style={{ background: thumb.bg ?? "#fff" }}
-                className={`block w-full overflow-hidden rounded-xl border border-sky-100 cursor-zoom-in focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300 ${fill ? "xl:absolute xl:inset-0" : ""}`}
+                className={`block w-full overflow-hidden rounded-xl border border-sky-100 cursor-zoom-in focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300 ${fill ? "md:absolute md:inset-0" : ""}`}
             >
                 <img
                     src={thumb.src}
@@ -32,7 +32,7 @@ function Thumbnail({ p, fill, className = "" }) {
                     alt=""
                     loading="lazy"
                     decoding="async"
-                    className={`w-full h-auto ${fill ? "xl:h-full xl:object-contain" : ""}`}
+                    className={`w-full h-auto ${fill ? "md:h-full md:object-contain" : ""}`}
                 />
             </button>
             <dialog
@@ -62,10 +62,10 @@ function Thumbnail({ p, fill, className = "" }) {
 }
 
 export default function ProjectCard({p, detailTo, spanClass = ""}) {
-    const displayClass = p.liveInternal ? "hidden lg:flex" : "flex";
+    const displayClass = p.liveInternal ? "hidden kbd:flex" : "flex";
     const featuredClass = p.featured ? "md:col-span-2" : spanClass;
     const sideBySide = p.featured && p.thumb;
-    const layoutClass = sideBySide ? "xl:grid xl:grid-cols-2 xl:gap-6" : "";
+    const layoutClass = sideBySide ? "md:grid md:grid-cols-2 md:gap-6" : "";
     const clickableClass = detailTo ? "hover:-translate-y-1 hover:shadow-lg hover:border-sky-300 focus-within:-translate-y-1 focus-within:shadow-lg focus-within:border-sky-300" : "";
 
     const body = (
@@ -86,8 +86,8 @@ export default function ProjectCard({p, detailTo, spanClass = ""}) {
 
     return (
         <article className={`h-full flex-col gap-4 border border-sky-200 rounded-2xl p-4 shadow-sm transition bg-white ${displayClass} ${featuredClass} ${layoutClass} ${clickableClass}`}>
-            {/* Image on top on mobile; on the right of featured cards from xl up, as tall as the text, so the title is read first */}
-            {p.thumb && <Thumbnail p={p} fill={sideBySide} className={sideBySide ? "xl:order-last" : ""} />}
+            {/* Image on top on mobile; on the right of featured cards from md up, as tall as the text, so the title is read first */}
+            {p.thumb && <Thumbnail p={p} fill={sideBySide} className={sideBySide ? "md:order-last" : ""} />}
             <div className="flex flex-col flex-1 h-full">
                 {detailTo ? (
                     <Link to={detailTo} className="block">{body}</Link>

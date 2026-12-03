@@ -49,14 +49,14 @@ export default function Home() {
                                 <h1 className="text-5xl md:text-7xl lg:text-8xl text-sky-900 font-bold">
                                     Hi, I'm Tom.
                                 </h1>
-                                <p className="mt-4 text-lg md:text-2xl font-bold uppercase tracking-wide text-sky-700">
+                                <p className="mt-3 md:mt-4 text-base md:text-2xl font-bold uppercase tracking-wide text-sky-700">
                                     Full-Stack Developer · Helsinki area
                                 </p>
                             </div>
-                            <p className="max-w-xl text-xl md:text-2xl font-medium leading-relaxed text-sky-950">
+                            <p className="max-w-xl text-lg md:text-2xl font-medium leading-relaxed text-sky-950">
                                 I build robust, full-stack architectures engineered to solve real-world problems.
                             </p>
-                            <p className="max-w-xl text-lg md:text-xl text-slate-700 leading-relaxed">
+                            <p className="max-w-xl text-base md:text-xl text-slate-700 leading-relaxed">
                                 Take a look at my{" "}
                                 <Link to="/projects" className="font-semibold text-sky-900 underline underline-offset-2 hover:text-sky-600">projects</Link>{" "}
                                 and{" "}
@@ -77,19 +77,19 @@ export default function Home() {
                                 </a>
                             </div>
 
-                            {/* Pong needs a keyboard, so it is offered on large screens only */}
+                            {/* Pong needs a keyboard, so it is offered only on large screens with a mouse */}
                             <button
                                 ref={playRef}
                                 type="button"
                                 onClick={openPong}
-                                className="hidden lg:inline-flex self-start items-center gap-2 px-3 py-1.5 rounded-md border border-sky-200 bg-white text-sky-800 text-sm font-semibold transition hover:border-sky-400 hover:bg-sky-50"
+                                className="hidden kbd:inline-flex self-start items-center gap-2 px-3 py-1.5 rounded-md border border-sky-200 bg-white text-sky-800 text-sm font-semibold transition hover:border-sky-400 hover:bg-sky-50"
                             >
                                 <span aria-hidden="true">🏓</span> Play Pong
                             </button>
                         </div>
 
                         {/* Photo, first on small screens; hidden (but still taking its space) while Pong is playing */}
-                        <div className={`relative order-first md:order-none mx-auto w-56 md:w-72 lg:w-80 ${showPong ? "invisible" : ""}`}>
+                        <div className={`relative order-first md:order-none mx-auto w-48 sm:w-56 md:w-72 lg:w-80 ${showPong ? "invisible" : ""}`}>
                             <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl bg-sky-200" />
                             <img
                                 src={portrait}

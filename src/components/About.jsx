@@ -10,7 +10,7 @@ export default function About() {
     return (
         <section className="pt-12 pb-12 relative mt-8">
             <div className="max-w-6xl mx-auto px-6 space-y-6">
-                <h2 className="text-2xl font-extrabold text-sky-900">ABOUT ME</h2>
+                <h2 className="text-xl md:text-2xl font-extrabold text-sky-900">ABOUT ME</h2>
                 <div className="max-w-3xl text-sky-950 font-medium md:text-xl leading-relaxed space-y-6">
                         <p>
                             I'm a Software Engineer working across full-stack web development and low-level systems.
@@ -38,7 +38,7 @@ export default function About() {
                         </p>
                 </div>
 
-                <h2 className="pt-6 text-2xl font-extrabold text-sky-900">SKILLS</h2>
+                <h2 className="pt-6 text-xl md:text-2xl font-extrabold text-sky-900">SKILLS</h2>
                 <dl className="max-w-3xl divide-y divide-sky-200 border-y border-sky-200">
                     {skills.map(group => (
                         <div key={group.label} className="py-4 sm:grid sm:grid-cols-[9rem_1fr] sm:gap-4">

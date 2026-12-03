@@ -1,32 +1,37 @@
 import { useEffect, useRef } from "react";
+import headSrc from "../assets/pong-head.webp";
 
-export default function PongGameFace({ width, height }) {
+type Props = {
+  width?: number;
+  height?: number;
+  /** Called when the player presses Escape. */
+  onClose?: () => void;
+};
+
+export default function PongGameFace({ width = 800, height = 500, onClose }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  // Kept in a ref so a new onClose from a re-render does not restart the game.
+  const onCloseRef = useRef(onClose);
+  useEffect(() => { onCloseRef.current = onClose; }, [onClose]);
 
   useEffect(() => {
     const canvas = canvasRef.current!;
     const ctx = canvas.getContext("2d")!;
-    let gameState: 'playing' | 'result' = 'playing'; // Start in playing mode
-    let twoPlayerMode = false; // Default is one-player mode
+    let gameState: 'playing' | 'result' = 'playing';
+    const twoPlayerMode = false;
 
-    const ballImg = new Image();
-    ballImg.src = '/me.webp'; 
-    ballImg.onload = () => {
-        // Only start the game loop once the image is loaded
-        ballReset(twoPlayerMode, canvasWidth, canvasHeight);
-        gameLoop(performance.now());
-    };
-    
-    // Optional: handle errors
-    ballImg.onerror = () => {
-        console.error("Failed to load ball image");
+    // Everything the game starts is stopped again in the cleanup below.
+    let frameId = 0;
+    const timers = new Set<number>();
+    const later = (fn: () => void, ms: number) => {
+        const id = window.setTimeout(() => { timers.delete(id); fn(); }, ms);
+        timers.add(id);
     };
 
     // Game Constants
-    const PADDLE_WIDTH = 10; 
+    const PADDLE_WIDTH = 10;
     const PADDLE_HEIGHT = 100;
     const PADDLE_SPEED = 500;
-    const BALL_SIZE = 80;
     const BUFFER = 15;
     const MAX_BALL_SPEED = 1500;
     const WINNING_SCORE = 5;
@@ -38,137 +43,125 @@ export default function PongGameFace({ width, height }) {
     const PONG_UP_2 = 'o';
     const PONG_DOWN_2 = 'k';
 
-    let lastTime = performance.now();
-    let aiLastUpdateTime: number = 0;
-    let aiTargetY = (canvas.height - PADDLE_HEIGHT) / 2; // AI's current target
+    // The ball is the cut-out head: BALL_H tall, as wide as the image's proportions allow.
+    // Collisions use its bounding box.
+    const BALL_H = 90;
+    let ballW = BALL_H * 0.7; // replaced by the image's real proportions once it loads
+
     const canvasWidth = canvas.width;
     const canvasHeight = canvas.height;
+    let lastTime = performance.now();
+    let aiLastUpdateTime = 0;
+    let aiTargetY = (canvasHeight - PADDLE_HEIGHT) / 2; // AI's current target
     let player1Y = (canvasHeight - PADDLE_HEIGHT) / 2;
     let player2Y = (canvasHeight - PADDLE_HEIGHT) / 2;
     let ballX = canvasWidth / 2, ballY = canvasHeight / 2;
-    let ballSpeedX = INITIAL_BALLSPEED_X * (Math.random() > 0.5 ? 1 : -1);
-    let ballSpeedY = INITIAL_BALLSPEED_Y * (Math.random() > 0.5 ? 1 : -1);
-    let playerNames = ["Good job! I'm impressed!", "Better luck next time!"];
-    let player1 = playerNames[0];
-    let player2 = playerNames[1];
+    let ballSpeedX = 0, ballSpeedY = 0;
+    const player1 = "Good job! I'm impressed!";
+    const player2 = "Better luck next time!";
     let winner = player1;
     let player1Score = 0;
     let player2Score = 0;
 
+    const ballImg = new Image();
+    ballImg.src = headSrc;
+    ballImg.onload = () => {
+        ballW = BALL_H * (ballImg.naturalWidth / ballImg.naturalHeight);
+        ballReset();
+        lastTime = performance.now();
+        frameId = requestAnimationFrame(gameLoop);
+    };
+    ballImg.onerror = () => {
+        console.error("Failed to load ball image");
+    };
+
     // To track which keys are currently pressed
-    const keysPressed: { [key: string]: boolean } = {}; // Object to track key presses
+    const keysPressed: { [key: string]: boolean } = {};
 
-    document.addEventListener('keydown', (e) => {
-            // Prevent scrolling for arrow keys
-            if (['ArrowUp', 'ArrowDown'].includes(e.key)) {
-                e.preventDefault();
-            }
-
-            if (e.key === 'Escape') {
-                //gameState = 'menu'; // Return to the menu screen
-                resetGame(); // Reset game variables
-            } 
-            else {
-                keysPressed[e.key] = true; // Handle normal game input
-            }
-    });
-
-
-    document.addEventListener('keyup', (e) => {
-        keysPressed[e.key] = false;
-    });
-
-    function resetGame() {
-        if (!player1 || !player2)
-            return ;
-
-        player1Y = (canvasHeight - PADDLE_HEIGHT) / 2;
-        player2Y = (canvasHeight - PADDLE_HEIGHT) / 2;
-        ballReset(twoPlayerMode, canvasWidth, canvasHeight);
-        player1Score = 0;
-        player2Score = 0;
+    function onKeyDown(e: KeyboardEvent) {
+        if (e.key === 'Escape') {
+            onCloseRef.current?.();
+            return;
+        }
+        // Stop the arrow keys scrolling the page while the game is open
+        if ([PONG_UP_1, PONG_DOWN_1].includes(e.key))
+            e.preventDefault();
+        keysPressed[e.key] = true;
     }
+
+    function onKeyUp(e: KeyboardEvent) {
+        keysPressed[e.key] = false;
+    }
+
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('keyup', onKeyUp);
 
     // Predict where the ball will go along the Y-axis when it reaches the target X (AI's paddle)
     function predictBallY(ballX: number, ballY: number, ballVX: number, ballVY: number, targetX: number): number {
         while (ballX < targetX) { // as long as the ball hasn't passed the target X position
 
-        // calculates the time it takes for the ball to hit either the top or bottom wall of the canvas
-        const timeToWallY = ballVY > 0 
-            ? (canvasHeight - ballY - BALL_SIZE) / ballVY 
-            : -ballY / ballVY;
+            // time until the ball hits the top or bottom wall
+            const timeToWallY = ballVY > 0
+                ? (canvasHeight - ballY - BALL_H) / ballVY
+                : -ballY / ballVY;
 
-        // calculates the time it will take for the ball to travel horizontally to the target X position
-        const timeToTargetX = (targetX - ballX) / ballVX;
-    
-        // simulates ball movement
-        if (timeToWallY < timeToTargetX) { // the ball will hit the wall before it reaches the target
-            ballX += ballVX * timeToWallY;
-            ballY += ballVY * timeToWallY;
-            ballVY *= -1; // Ball bounces when it hits the wall
-        } 
-        else { // the ball will reach the target X before hitting any wall
-            ballX += ballVX * timeToTargetX;
-            ballY += ballVY * timeToTargetX;
-            break ; // ball reaches target
+            // time until the ball reaches the target X position
+            const timeToTargetX = (targetX - ballX) / ballVX;
+
+            if (timeToWallY < timeToTargetX) { // the ball will hit the wall before it reaches the target
+                ballX += ballVX * timeToWallY;
+                ballY += ballVY * timeToWallY;
+                ballVY *= -1; // Ball bounces when it hits the wall
+            }
+            else { // the ball will reach the target X before hitting any wall
+                ballX += ballVX * timeToTargetX;
+                ballY += ballVY * timeToTargetX;
+                break;
+            }
         }
-        }
-        return ballY; // Return the predicted Y position of the ball
+        return ballY + BALL_H / 2; // centre of the ball
     }
 
     function updatePlayerPositions(deltaTime: number) {
         // Player 1 movement
         if (keysPressed[PONG_UP_1])
             player1Y -= PADDLE_SPEED * deltaTime;
-        if (keysPressed[PONG_DOWN_1]) 
+        if (keysPressed[PONG_DOWN_1])
             player1Y += PADDLE_SPEED * deltaTime;
 
-        if (twoPlayerMode && player2) {
-        // Player 2 movement
-        if (keysPressed[PONG_UP_2]) 
-            player2Y -= PADDLE_SPEED * deltaTime;
-        if (keysPressed[PONG_DOWN_2]) 
-            player2Y += PADDLE_SPEED * deltaTime;
-        } 
-        else {
-
-            if (!player2)
-                return ;
-
-            if (ballSpeedX < 0) {
-                player1Y = Math.max(0, Math.min(canvasHeight - PADDLE_HEIGHT, player1Y));
-                player2Y = Math.max(0, Math.min(canvasHeight - PADDLE_HEIGHT, player2Y));
-                return ; //Prevents unnecessary calculations if the ball is moving away from the AI paddle
-            }
-
+        if (twoPlayerMode) {
+            // Player 2 movement
+            if (keysPressed[PONG_UP_2])
+                player2Y -= PADDLE_SPEED * deltaTime;
+            if (keysPressed[PONG_DOWN_2])
+                player2Y += PADDLE_SPEED * deltaTime;
+        }
+        else if (ballSpeedX > 0) { // the AI only moves while the ball is coming towards it
             const now = performance.now();
 
             if (now - aiLastUpdateTime >= AI_UPDATE_INTERVAL) {
                 aiTargetY = predictBallY(
                     ballX, ballY,
                     ballSpeedX, ballSpeedY,
-                    canvasWidth - PADDLE_WIDTH - BUFFER
+                    canvasWidth - PADDLE_WIDTH - BUFFER - ballW
                 );
                 aiLastUpdateTime = now;
             }
             // Move paddle smoothly toward predicted Y
             const paddleCenter = player2Y + PADDLE_HEIGHT / 2;
 
-            if (paddleCenter < aiTargetY - PADDLE_SPEED * deltaTime) {
+            if (paddleCenter < aiTargetY - PADDLE_SPEED * deltaTime)
                 player2Y += PADDLE_SPEED * deltaTime;
-            } 
-            else if (paddleCenter > aiTargetY + PADDLE_SPEED * deltaTime) {
+            else if (paddleCenter > aiTargetY + PADDLE_SPEED * deltaTime)
                 player2Y -= PADDLE_SPEED * deltaTime;
-            }
         }
         player1Y = Math.max(0, Math.min(canvasHeight - PADDLE_HEIGHT, player1Y));
         player2Y = Math.max(0, Math.min(canvasHeight - PADDLE_HEIGHT, player2Y));
     }
 
-
     // Game Loop
     function gameLoop(currentTime: number) {
-        const deltaTime = (currentTime - lastTime) / 1000; // seconds
+        const deltaTime = Math.min((currentTime - lastTime) / 1000, 0.05); // seconds; capped so a hidden tab can't make the ball jump
         lastTime = currentTime;
 
         if (gameState === 'result') {
@@ -178,7 +171,7 @@ export default function PongGameFace({ width, height }) {
             update(deltaTime);
             draw();
         }
-        requestAnimationFrame(gameLoop);
+        frameId = requestAnimationFrame(gameLoop);
     }
 
     function ballMove(deltaTime: number) {
@@ -186,170 +179,129 @@ export default function PongGameFace({ width, height }) {
         ballY += ballSpeedY * deltaTime;
     }
 
-    function checkCollisions(player1Y, player2Y, canvasHeight, canvasWidth) {
+    function bounceOffPaddle(paddleY: number, direction: 1 | -1) {
+        const hitPos = (ballY + BALL_H / 2) - (paddleY + PADDLE_HEIGHT / 2); // difference between the centres of the ball and the paddle
+        const normalized = hitPos / (PADDLE_HEIGHT / 2); // -1 (top) to 1 (bottom)
+
+        const bounceAngle = normalized * Math.PI / 4; // -45 to +45 degrees
+        const speed = Math.sqrt(ballSpeedX ** 2 + ballSpeedY ** 2);
+
+        const newSpeed = Math.min(speed * 1.025, MAX_BALL_SPEED);
+        ballSpeedX = direction * Math.abs(Math.cos(bounceAngle) * newSpeed);
+        ballSpeedY = Math.sin(bounceAngle) * speed;
+    }
+
+    function checkCollisions() {
         // Ball collision with top and bottom
         if (ballY <= 0) {
             ballY = 0; // Push ball back inside. Fixes wall "hugging"
-            ballSpeedY *= -1;
-        } 
-        else if (ballY + BALL_SIZE >= canvasHeight) {
-            ballY = canvasHeight - BALL_SIZE; // Push ball back inside. Fixes wall "hugging"
-            ballSpeedY *= -1;
+            ballSpeedY = Math.abs(ballSpeedY);
+        }
+        else if (ballY + BALL_H >= canvasHeight) {
+            ballY = canvasHeight - BALL_H;
+            ballSpeedY = -Math.abs(ballSpeedY);
         }
 
+        // Player 1 paddle collision (left): bounce to the right
+        if (ballSpeedX < 0 && ballX <= PADDLE_WIDTH + BUFFER && ballY + BALL_H >= player1Y && ballY <= player1Y + PADDLE_HEIGHT)
+            bounceOffPaddle(player1Y, 1);
 
-        // Player 1 paddle collision
-        if (ballX <= PADDLE_WIDTH + BUFFER && ballY + BALL_SIZE >= player1Y && ballY <= player1Y + PADDLE_HEIGHT) {
-            const hitPos = (ballY + BALL_SIZE / 2) - (player1Y + PADDLE_HEIGHT / 2); // calculates the difference between the centres of the ball and the paddle
-            const normalized = hitPos / (PADDLE_HEIGHT / 2); // -1 (top) to 1 (bottom)
-        
-            const bounceAngle = normalized * Math.PI / 4; // -1 (-45 degrees) to 1 (+45 degrees)
-            const speed = Math.sqrt(ballSpeedX ** 2 + ballSpeedY ** 2); // keep same speed after bounce (pythagoras)
-        
-            const newSpeed = Math.min(speed * 1.025, MAX_BALL_SPEED);
-            ballSpeedX = Math.cos(bounceAngle) * newSpeed; // reflected to right
-            ballSpeedY = Math.sin(bounceAngle) * speed;
-        
-            // Make sure ball is moving right
-            if (ballSpeedX < 0) 
-                ballSpeedX *= -1;
-        }
-
-        // Player 2 paddle collision
-        if (ballX + BALL_SIZE >= canvasWidth - PADDLE_WIDTH - BUFFER && ballY + BALL_SIZE >= player2Y && ballY <= player2Y + PADDLE_HEIGHT) {
-            const hitPos = (ballY + BALL_SIZE / 2) - (player2Y + PADDLE_HEIGHT / 2);
-            const normalized = hitPos / (PADDLE_HEIGHT / 2);
-        
-            const bounceAngle = normalized * Math.PI / 4;
-            const speed = Math.sqrt(ballSpeedX ** 2 + ballSpeedY ** 2);
-        
-            const newSpeed = Math.min(speed * 1.025, MAX_BALL_SPEED);
-            ballSpeedX = -Math.cos(bounceAngle) * newSpeed; // reflected to left
-            ballSpeedY = Math.sin(bounceAngle) * speed;
-        
-            if (ballSpeedX > 0) 
-                ballSpeedY *= -1;
-        }
+        // Player 2 paddle collision (right): bounce to the left
+        if (ballSpeedX > 0 && ballX + ballW >= canvasWidth - PADDLE_WIDTH - BUFFER && ballY + BALL_H >= player2Y && ballY <= player2Y + PADDLE_HEIGHT)
+            bounceOffPaddle(player2Y, -1);
     }
 
-    function ballReset(twoPlayerMode: boolean, canvasWidth: number, canvasHeight: number) {
-        // Perfectly center the ball
-        ballX = (canvasWidth - BALL_SIZE) / 2;
-        ballY = (canvasHeight - BALL_SIZE) / 2;
-
-        // Pause ball temporarily
+    function ballReset() {
+        // Centre the ball and pause it for a second
+        ballX = (canvasWidth - ballW) / 2;
+        ballY = (canvasHeight - BALL_H) / 2;
         ballSpeedX = 0;
         ballSpeedY = 0;
 
-        setTimeout(() => {
-            if (twoPlayerMode) {
-                ballSpeedX = INITIAL_BALLSPEED_X * (Math.random() > 0.5 ? 1 : -1);
-                ballSpeedY = INITIAL_BALLSPEED_Y * (Math.random() > 0.5 ? 1 : -1);
-            } 
-            else {
-                ballSpeedX = INITIAL_BALLSPEED_X * -1;
-                ballSpeedY = INITIAL_BALLSPEED_Y * (Math.random() > 0.5 ? 1 : -1);
-            }
-        }, 1000); // 1 second delay
+        later(() => {
+            ballSpeedX = twoPlayerMode
+                ? INITIAL_BALLSPEED_X * (Math.random() > 0.5 ? 1 : -1)
+                : -INITIAL_BALLSPEED_X; // serve towards the player
+            ballSpeedY = INITIAL_BALLSPEED_Y * (Math.random() > 0.5 ? 1 : -1);
+        }, 1000);
     }
 
-
     function update(deltaTime: number) {
-        if (gameState == "playing")
-        {
-            if (!player1 || !player2)
-                return ;
-            updatePlayerPositions(deltaTime);
-            ballMove(deltaTime);
-            checkCollisions(player1Y, player2Y, canvasHeight, canvasWidth);
+        updatePlayerPositions(deltaTime);
+        ballMove(deltaTime);
+        checkCollisions();
 
-            // Reset ball if missed and count score
-            if (ballX + BALL_SIZE < 0) {
-                player2Score++;
-                if (player2Score === WINNING_SCORE) {
-                    gameState = 'result';
-                    winner = player2;
-                }
-                ballReset(twoPlayerMode, canvasWidth, canvasHeight);
+        // Reset ball if missed and count score
+        if (ballX + ballW < 0) {
+            player2Score++;
+            if (player2Score === WINNING_SCORE) {
+                gameState = 'result';
+                winner = player2;
             }
-
-            if (ballX + BALL_SIZE / 2 > canvasWidth) {
-                player1Score++;
-                if (player1Score === WINNING_SCORE) {
-                    gameState = 'result';
-                    winner = player1;
-                }
-                ballReset(twoPlayerMode, canvasWidth, canvasHeight);
-            }
+            ballReset();
         }
+        else if (ballX > canvasWidth) {
+            player1Score++;
+            if (player1Score === WINNING_SCORE) {
+                gameState = 'result';
+                winner = player1;
+            }
+            ballReset();
+        }
+    }
+
+    function drawBackground() {
+        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+        ctx.fillRect(0, 0, canvasWidth, canvasHeight);
+        ctx.fillStyle = 'black';
     }
 
     function drawResult() {
-        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.1)'; // 50% transparent white
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        ctx.fillStyle = 'black';
+        drawBackground();
         ctx.font = "30px 'font-sans', monospace";
-        const pong = winner;
-        const pongWidth = ctx.measureText(pong).width;
-        ctx.fillText(pong, (canvasWidth * 0.5) - (pongWidth / 2), canvasHeight / 4);
+        const textWidth = ctx.measureText(winner).width;
+        ctx.fillText(winner, (canvasWidth - textWidth) / 2, canvasHeight / 4);
     }
 
     function draw() {
-        // Clear canvas
-        ctx.clearRect(0, 0, canvasWidth, canvasHeight);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.1)'; // transparent white overlay
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        drawBackground();
 
-        // Draw player paddles
-        ctx.fillStyle = 'black';
-        ctx.fillRect(15, player1Y, PADDLE_WIDTH, PADDLE_HEIGHT);
-        ctx.fillRect((canvasWidth - PADDLE_WIDTH) - 15, player2Y, PADDLE_WIDTH, PADDLE_HEIGHT);
+        // Paddles
+        ctx.fillRect(BUFFER, player1Y, PADDLE_WIDTH, PADDLE_HEIGHT);
+        ctx.fillRect(canvasWidth - PADDLE_WIDTH - BUFFER, player2Y, PADDLE_WIDTH, PADDLE_HEIGHT);
 
-        // Draw centre line
+        // Centre line
         for (let i = 0; i < canvasHeight; i += canvasHeight / 20)
             ctx.fillRect(canvasWidth / 2, i, 3, canvasHeight / 40);
 
-        // Draw ball as a perfect circle
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(ballX + BALL_SIZE / 2, ballY + BALL_SIZE / 2, BALL_SIZE / 2, 0, Math.PI * 2);
-        ctx.closePath();
-        ctx.clip();
+        // Ball: the head image, whose transparent background gives it the head's shape
+        ctx.drawImage(ballImg, ballX, ballY, ballW, BALL_H);
 
-        const aspectRatio = ballImg.width / ballImg.height;
-        const drawWidth = BALL_SIZE;
-        const drawHeight = BALL_SIZE / aspectRatio;
-
-        if (ballImg.complete) {
-            ctx.drawImage(ballImg, ballX, ballY - 12, drawWidth, drawHeight);
-        } else {
-            ctx.fillStyle = 'black';
-            ctx.fillRect(ballX, ballY, BALL_SIZE, BALL_SIZE);
-        }
-        ctx.restore();
-
-        // Draw scores
+        // Scores
         ctx.font = "50px 'font-sans', monospace";
         const player1Text = player1Score.toString();
-        const player1TextWidth = ctx.measureText(player1Text).width;
-        ctx.fillText(player1Text, (canvasWidth * 0.4) - (player1TextWidth / 2), 70);
-
+        ctx.fillText(player1Text, canvasWidth * 0.4 - ctx.measureText(player1Text).width / 2, 70);
         const player2Text = player2Score.toString();
-        const player2TextWidth = ctx.measureText(player2Text).width;
-        ctx.fillText(player2Text, (canvasWidth * 0.6) - (player2TextWidth / 2), 70);
+        ctx.fillText(player2Text, canvasWidth * 0.6 - ctx.measureText(player2Text).width / 2, 70);
     }
+
+    return () => {
+        ballImg.onload = null;
+        cancelAnimationFrame(frameId);
+        timers.forEach(clearTimeout);
+        document.removeEventListener('keydown', onKeyDown);
+        document.removeEventListener('keyup', onKeyUp);
+    };
   }, []);
 
-
   return (
-    <div className="backdrop-blur-sm bg-white/10 rounded shadow-md">
+    <div className="w-full h-full backdrop-blur-sm bg-white/10 rounded-2xl">
         <canvas
             ref={canvasRef}
             width={width}
             height={height}
-            className="border rounded shadow-md bg-transparent w-full h-full"
+            className="rounded-2xl bg-transparent w-full h-full"
         />
     </div>
   );

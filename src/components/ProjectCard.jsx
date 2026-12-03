@@ -23,7 +23,7 @@ function Thumbnail({ p, fill, className = "" }) {
                 onClick={open}
                 aria-label={`Enlarge ${p.title} screenshot`}
                 style={{ background: thumb.bg ?? "#fff" }}
-                className={`block w-full overflow-hidden rounded-xl border border-sky-100 cursor-zoom-in focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300 ${fill ? "xl:absolute xl:inset-0" : ""}`}
+                className={`block w-full overflow-hidden rounded-xl border border-slate-200 cursor-zoom-in focus:outline-none focus-visible:ring-4 focus-visible:ring-sky-300 ${fill ? "xl:absolute xl:inset-0" : ""}`}
             >
                 <img
                     src={thumb.src}
@@ -73,7 +73,7 @@ export default function ProjectCard({p, detailTo, spanClass = ""}) {
             {p.badge && (
                 <span className="inline-block mb-2 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wide">{p.badge}</span>
             )}
-            <h3 className="flex items-center gap-2 font-semibold text-xl text-sky-950">
+            <h3 className="flex items-center gap-2 font-semibold text-xl text-slate-900">
                 {p.logo && <img src={p.logo} alt="" aria-hidden="true" className="w-7 h-7 shrink-0" />}
                 {p.title}
             </h3>
@@ -85,7 +85,7 @@ export default function ProjectCard({p, detailTo, spanClass = ""}) {
     )
 
     return (
-        <article className={`h-full flex-col gap-4 border border-sky-200 rounded-2xl p-4 shadow-sm transition bg-white ${displayClass} ${featuredClass} ${layoutClass} ${clickableClass}`}>
+        <article className={`h-full flex-col gap-4 border border-slate-200 rounded-2xl p-4 shadow-sm transition bg-white ${displayClass} ${featuredClass} ${layoutClass} ${clickableClass}`}>
             {/* Image on top on mobile; on the right of featured cards from xl up, as tall as the text, so the title is read first */}
             {p.thumb && <Thumbnail p={p} fill={sideBySide} className={sideBySide ? "xl:order-last" : ""} />}
             <div className="flex flex-col flex-1 h-full">

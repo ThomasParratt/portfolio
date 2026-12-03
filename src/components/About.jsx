@@ -11,7 +11,7 @@ export default function About() {
         <section className="pt-12 pb-12 relative mt-8">
             <div className="max-w-6xl mx-auto px-6 space-y-6">
                 <h2 className="text-2xl font-extrabold text-sky-900">ABOUT ME</h2>
-                <div className="max-w-3xl text-sky-950 font-medium md:text-xl leading-relaxed space-y-6">
+                <div className="max-w-3xl text-slate-800 font-medium md:text-xl leading-relaxed space-y-6">
                         <p>
                             I'm a Software Engineer working across full-stack web development and low-level systems.
                             I completed the peer-learning core curriculum at{" "}
@@ -39,10 +39,10 @@ export default function About() {
                 </div>
 
                 <h2 className="pt-6 text-2xl font-extrabold text-sky-900">SKILLS</h2>
-                <dl className="max-w-3xl divide-y divide-sky-200 border-y border-sky-200">
+                <dl className="max-w-3xl divide-y divide-slate-200 border-y border-slate-200">
                     {skills.map(group => (
                         <div key={group.label} className="py-4 sm:grid sm:grid-cols-[9rem_1fr] sm:gap-4">
-                            <dt className="text-sm font-extrabold tracking-wide text-sky-900 uppercase mb-2 sm:mb-0 sm:pt-1">{group.label}</dt>
+                            <dt className="text-sm font-extrabold tracking-wide text-slate-500 uppercase mb-2 sm:mb-0 sm:pt-1">{group.label}</dt>
                             <dd>
                                 <ul className="flex flex-wrap gap-2 text-sm">
                                     {group.items.map(item => (

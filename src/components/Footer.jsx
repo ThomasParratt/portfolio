@@ -4,7 +4,7 @@ import emailIcon from "../assets/email.svg"
 
 export default function Footer() {
   return (
-    <footer className="mt-8 border-t border-sky-200 py-8">
+    <footer className="mt-8 border-t border-slate-200 py-8">
       <p className="mb-4 flex justify-center text-lg text-sky-900 font-semibold">Let's connect!</p>
         <div className="mb-4 flex justify-center gap-5">
           <a

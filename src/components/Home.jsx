@@ -53,7 +53,7 @@ export default function Home() {
                                     Full-Stack Developer · Helsinki area
                                 </p>
                             </div>
-                            <p className="max-w-xl text-xl md:text-2xl font-medium leading-relaxed text-sky-950">
+                            <p className="max-w-xl text-xl md:text-2xl font-medium leading-relaxed text-slate-800">
                                 I build robust, full-stack architectures engineered to solve real-world problems.
                             </p>
                             <p className="max-w-xl text-lg md:text-xl text-slate-700 leading-relaxed">
@@ -82,7 +82,7 @@ export default function Home() {
                                 ref={playRef}
                                 type="button"
                                 onClick={openPong}
-                                className="hidden lg:inline-flex self-start items-center gap-2 px-3 py-1.5 rounded-md border border-sky-200 bg-white text-sky-800 text-sm font-semibold transition hover:border-sky-400 hover:bg-sky-50"
+                                className="hidden lg:inline-flex self-start items-center gap-2 px-3 py-1.5 rounded-md border border-slate-300 bg-white text-sky-800 text-sm font-semibold transition hover:border-sky-400 hover:bg-sky-50"
                             >
                                 <span aria-hidden="true">🏓</span> Play Pong
                             </button>
@@ -107,7 +107,7 @@ export default function Home() {
                                     ref={closeRef}
                                     type="button"
                                     onClick={closePong}
-                                    className="absolute top-3 right-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-sky-200 bg-white text-sky-800 text-sm font-semibold shadow-sm transition hover:border-sky-400 hover:bg-sky-50"
+                                    className="absolute top-3 right-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-slate-300 bg-white text-sky-800 text-sm font-semibold shadow-sm transition hover:border-sky-400 hover:bg-sky-50"
                                 >
                                     Close <kbd className="text-xs text-slate-500 font-sans">Esc</kbd>
                                 </button>

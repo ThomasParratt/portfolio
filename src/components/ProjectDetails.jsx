@@ -38,7 +38,7 @@ function ProjectLinks({ p }) {
 function GlanceRow({ label, children }) {
     return (
         <div>
-            <dt className="text-xs font-bold uppercase tracking-wide text-sky-700">{label}</dt>
+            <dt className="text-xs font-bold uppercase tracking-wide text-slate-500">{label}</dt>
             <dd className="mt-1 font-medium">{children}</dd>
         </div>
     )
@@ -75,24 +75,24 @@ export default function ProjectDetails() {
                     {backLink}
                     <ProjectLinks p={p} />
                 </div>
-                <article className="text-sky-950">
+                <article className="text-slate-900">
                     {p.badge && (
                         <span className="inline-block mb-3 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold uppercase tracking-wide">{p.badge}</span>
                     )}
-                    <h1 className="flex items-center gap-3 text-4xl font-bold">
+                    <h1 className="flex items-center gap-3 text-4xl font-bold text-sky-900">
                         {p.logo && <img src={p.logo} alt="" aria-hidden="true" className="w-10 h-10 shrink-0" />}
                         {p.title}
                     </h1>
 
-                    <section aria-labelledby="glance-heading" className="mt-6 rounded-2xl border border-sky-200 bg-white p-4 md:p-6 shadow-sm">
-                        <h2 id="glance-heading" className="text-xl font-bold">At a glance</h2>
+                    <section aria-labelledby="glance-heading" className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 md:p-6 shadow-sm">
+                        <h2 id="glance-heading" className="text-xl font-bold text-sky-900">At a glance</h2>
                         <dl className="mt-3 grid gap-4 md:grid-cols-2">
                             {glance.team && <GlanceRow label="Team">{glance.team}</GlanceRow>}
                             {glance.role && <GlanceRow label="My role">{glance.role}</GlanceRow>}
                             {glance.outcome && <GlanceRow label="Outcome">{glance.outcome}</GlanceRow>}
                             {p.tech?.length > 0 && (
                                 <div className="md:col-span-2">
-                                    <dt className="text-xs font-bold uppercase tracking-wide text-sky-700">Stack</dt>
+                                    <dt className="text-xs font-bold uppercase tracking-wide text-slate-500">Stack</dt>
                                     <dd className="mt-2 flex flex-wrap gap-2 text-sm">
                                         {p.tech.map(t => <span key={t} className={chipClass}>{t}</span>)}
                                     </dd>
@@ -104,15 +104,15 @@ export default function ProjectDetails() {
                     {p.video && <video className="mt-6 w-full rounded-xl" src={p.video} controls autoPlay muted loop playsInline></video>}
                     {p.image && <img className="mt-6 w-full rounded-xl" src={p.image} alt={`${p.title} screenshot`} />}
 
-                    <h2 className="mt-8 text-3xl font-bold">Overview</h2>
+                    <h2 className="mt-8 text-3xl font-bold text-sky-900">Overview</h2>
                     <p className="mt-4 max-w-3xl md:text-xl leading-relaxed whitespace-pre-line">{p.para1}</p>
 
                     {choices.length > 0 && (
                         <>
-                            <h2 className="mt-8 text-3xl font-bold">Engineering choices and key outcomes</h2>
+                            <h2 className="mt-8 text-3xl font-bold text-sky-900">Engineering choices and key outcomes</h2>
                             <div className="mt-4 grid gap-4 md:grid-cols-2">
                                 {choices.map(c => (
-                                    <div key={c.heading} className="rounded-2xl border border-sky-200 bg-white p-4 md:p-6 shadow-sm">
+                                    <div key={c.heading} className="rounded-2xl border border-slate-200 bg-white p-4 md:p-6 shadow-sm">
                                         <h3 className="text-lg font-bold">{c.heading}</h3>
                                         {c.body && <p className="mt-2 font-medium leading-relaxed whitespace-pre-line">{c.body}</p>}
                                     </div>

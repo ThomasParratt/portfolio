@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
 import Projects from './Projects'
-import me from '../assets/me.webp'
+import portrait from '../assets/portrait.webp'
 import PongGameFace from '../games/PongGameFace'
 import { useLocation } from "react-router-dom"
 import { Link } from "react-router-dom"
@@ -39,54 +39,52 @@ export default function Home() {
                 <div className="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-6">
                     <article
                         ref={boxRef}
-                        className={`relative min-h-[500px] md:col-span-2 rounded-2xl p-6 transition flex flex-col cursor-pointer ring-sky-300 ${showPong ? "ring-1" : ""}`} onClick={handleShowPong}
+                        className={`relative min-h-[500px] md:col-span-2 rounded-2xl p-6 transition cursor-pointer ring-sky-300 grid gap-10 md:grid-cols-[1fr_auto] items-center ${showPong ? "ring-1" : ""}`} onClick={handleShowPong}
                     >
-                        {/* Top content */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <h1 className="text-5xl md:text-8xl text-sky-900 font-bold max-w-sm">
-                                Hi, I'm Tom.
-                            </h1>
-                            <p className="text-sky-900 text-base text-xl font-semibold md:text-3xl leading-relaxed sm:text-right">
-                                A software developer building robust, full-stack architectures engineered to solve real-world problems.
+                        <div className="flex flex-col gap-6">
+                            <div>
+                                <h1 className="text-5xl md:text-7xl lg:text-8xl text-sky-900 font-bold">
+                                    Hi, I'm Tom.
+                                </h1>
+                                <p className="mt-4 text-lg md:text-2xl font-bold uppercase tracking-wide text-sky-700">
+                                    Full-Stack Developer · Helsinki
+                                </p>
+                            </div>
+                            <p className="max-w-xl text-xl md:text-2xl font-medium leading-relaxed text-sky-950">
+                                I build robust, full-stack architectures engineered to solve real-world problems.
                             </p>
-                        </div>
-                        {/* Photo */}
-                        {!showPong && (
-                            <img
-                                src={me}
-                                alt="Tom"
-                                className="
-                                    w-[200px] h-[200px]
-                                    object-cover rounded-full shadow-xl
-                                    mx-auto mb-6 mt-6
-                                    lg:absolute lg:top-1/2 lg:left-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2
-                                "
-                            />
-                        )}
-                        {/* Bottom section */}
-                        <div className="mt-auto w-full flex flex-col md:flex-row justify-between items-end gap-4">
-                            {/* Bottom left text */}
-                            <p className="text-1xl md:text-2xl font-semibold text-sky-900 max-w-full leading-relaxed">
+                            <p className="max-w-xl text-lg md:text-xl text-slate-700 leading-relaxed">
                                 Take a look at my{" "}
-                                <Link to="/projects" className="underline underline-offset-2 hover:text-sky-600" onClick={(e) => e.stopPropagation()}>projects</Link>{" "}
+                                <Link to="/projects" className="font-semibold text-sky-900 underline underline-offset-2 hover:text-sky-600" onClick={(e) => e.stopPropagation()}>projects</Link>{" "}
                                 and{" "}
-                                <a href="mailto:thomasparratt@googlemail.com" className="underline underline-offset-2 hover:text-sky-600" onClick={(e) => e.stopPropagation()}>
+                                <a href="mailto:thomasparratt@googlemail.com" className="font-semibold text-sky-900 underline underline-offset-2 hover:text-sky-600" onClick={(e) => e.stopPropagation()}>
                                     contact
                                 </a>{" "}me if you have any enquiries, questions, or feedback.
                             </p>
 
-                            {/* Bottom right icons */}
-                            <div className="flex gap-6" onClick={(e) => e.stopPropagation()}>
-                                <a href="https://www.linkedin.com/in/thomas-parratt-hive/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-16 h-16">
+                            <div className="flex gap-5" onClick={(e) => e.stopPropagation()}>
+                                <a href="https://www.linkedin.com/in/thomas-parratt-hive/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="w-12 h-12 transition hover:-translate-y-0.5">
                                     <img src={linkedinIcon} alt="LinkedIn" className="w-full h-full" />
                                 </a>
-                                <a href="https://github.com/ThomasParratt" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="w-16 h-16">
+                                <a href="https://github.com/ThomasParratt" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="w-12 h-12 transition hover:-translate-y-0.5">
                                     <img src={githubIcon} alt="GitHub" className="w-full h-full" />
                                 </a>
-                                <a href="mailto:thomasparratt@googlemail.com" className="w-16 h-16">
+                                <a href="mailto:thomasparratt@googlemail.com" className="w-12 h-12 transition hover:-translate-y-0.5">
                                     <img src={emailIcon} alt="Email" className="w-full h-full" />
                                 </a>
                             </div>
+                        </div>
+
+                        {/* Photo, first on small screens; hidden (but still taking its space) while Pong is playing */}
+                        <div className={`relative order-first md:order-none mx-auto w-56 md:w-72 lg:w-80 ${showPong ? "invisible" : ""}`}>
+                            <div aria-hidden="true" className="absolute inset-0 translate-x-4 translate-y-4 rounded-3xl bg-sky-200" />
+                            <img
+                                src={portrait}
+                                width={640}
+                                height={1020}
+                                alt="Tom Parratt"
+                                className="relative w-full aspect-[4/5] object-cover object-[50%_30%] rounded-3xl shadow-xl"
+                            />
                         </div>
                     </article>
 

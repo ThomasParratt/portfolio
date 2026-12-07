@@ -1,7 +1,7 @@
 const skills = [
-    { label: 'Languages', items: ['TypeScript', 'JavaScript', 'C', 'C++', 'SQL', 'HTML / CSS'] },
+    { label: 'Languages', items: ['TypeScript', 'JavaScript', 'Go', 'C', 'C++', 'SQL', 'HTML / CSS'] },
     { label: 'Frameworks', items: ['React', 'Next.js', 'Node.js', 'Express', 'Prisma', 'Tailwind CSS', 'Zod'] },
-    { label: 'Tools', items: ['Git', 'Docker', 'GitHub Actions', 'PostgreSQL', 'Vitest', 'Vite', 'AWS', 'Valgrind'] },
+    { label: 'Tools', items: ['Git', 'Docker', 'GitHub Actions', 'PostgreSQL', 'WebSockets', 'Vitest', 'Vite', 'AWS', 'Vercel', 'Render', 'Valgrind'] },
 ]
 
 import { chipClass } from "./linkButton"

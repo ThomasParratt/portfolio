@@ -1,9 +1,14 @@
-import { Link, useParams } from "react-router-dom"
+import { Link, Navigate, useParams } from "react-router-dom"
 import fullstack from "../data/fullstack"
 import frontend from "../data/frontend"
 import systems from '../data/systems'
 import githubIcon from "../assets/GitHub_logo.svg"
 import { buttonClass, chipClass } from "./linkButton"
+
+// Projects that moved section: old address -> new, so shared links keep working
+const MOVED = {
+    'frontend/p2': '/projects/fullstack/p5', // Hunch, after it gained a Go server
+};
 
 // para2 is a list of "• Heading:\nBody" blocks separated by blank lines.
 function parseChoices(text = "") {
@@ -47,6 +52,7 @@ function GlanceRow({ label, children }) {
 
 export default function ProjectDetails() {
     const { collection, id } = useParams();
+    const movedTo = MOVED[`${collection}/${id}`];
     const projectCollections = { fullstack, frontend, systems };
     const projectList = projectCollections[collection] ?? [];
     const p = projectList.find(pr => pr.id === id);
@@ -54,6 +60,8 @@ export default function ProjectDetails() {
     const backLink = (
         <Link to="/projects" className="font-semibold text-sky-900 hover:underline">← Back to projects</Link>
     );
+
+    if (movedTo) return <Navigate to={movedTo} replace />;
 
     if (!p) {
         return (
